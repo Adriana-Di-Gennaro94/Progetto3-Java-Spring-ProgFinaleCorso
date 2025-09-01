@@ -1,0 +1,559 @@
+/* --- BODY GENERALE --- */
+body {
+  background-color: #FFF4E8;
+  font-family: 'Quicksand', sans-serif;
+  color: #3B3B3B;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+/* --- NAVBAR --- */
+.navbar {
+  background: linear-gradient(90deg, #C71585, #FFD700);
+  padding: 15px;
+}
+
+.navbar-brand {
+  color: #FFFACD;
+  font-weight: bold;
+  font-size: 24px;
+  letter-spacing: 1px;
+}
+
+.navbar-brand:hover {
+  color: #FFD7E6; /* rosa pastello chiaro al passaggio */
+  text-decoration: none; /* niente sottolineatura */
+  transform: scale(1.07);
+}
+
+.navbar-nav {
+  display: flex;
+  align-items: center;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-nav .nav-link {
+  color: #FFFACD;
+  /* top: 10px; */
+  /* margin-top: 5px; */
+  border-radius: 10px;
+  font-weight: 500;
+  font-size: 10px;
+  margin-right: 15px;
+  padding: 8px 12px;
+  transition: all 0.2s ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #C71585;
+  background-color: #FFD700;
+  border-radius: 30px;
+  transform: scale(1.3);
+}
+
+.navbar .nav-link:focus {
+  color: #FFFACD;
+}
+
+.navbar .nav-link.dropdown-toggle.show {
+  color: #FFFACD; /* forza il colore rosa anche quando attivo */
+}
+
+.navbar .nav-link.dropdown-toggle.show:hover {
+  color: #C71585;
+}
+
+.navbar .nav-link.dropdown-toggle:hover {
+  color: #C71585;
+}
+
+.navbar .nav-link.dropdown-toggle:hover::after {
+  color: #C71585; /* rosa intenso al passaggio */
+}
+
+.navbar .nav-link.dropdown-toggle::after {
+  transition: transform 0.3s ease;
+  color: #FFFACD;
+}
+
+.navbar .nav-link.dropdown-toggle.show::after {
+  transform: rotate(180deg); /* freccia capovolta */
+}
+
+.dropdown-item {
+  color: #C71585; /* rosa intenso */
+  background-color: transparent;
+  /* transition: background-color 0.3s ease, color 0.3s ease; */
+}
+
+.dropdown-item:active {
+  background-color: #ffe554c4 !important; /* oro */
+  color: #C71585 !important; /* rosa intenso */
+}
+
+.dropdown-item:hover {
+  background-color: #FFFACD; /* giallo chiaro */
+  color: #C71585; /* rosa intenso */
+}
+
+.dropdown-menu.show:hover {
+  background-color: #FFFACD; /* oro */
+  color: #C71585; /* rosa intenso */
+}
+
+.navbar-nav .fa-bell {
+  color: #FFFACD;
+}
+
+.welcome-banner {
+  background-color: #ffd3e2; /* rosa chiarissimo */
+  color: #800040; /* tono elegante */
+  padding: 6px 12px;
+  margin: 10px auto;
+  display: inline-block;
+  border: 1px solid #D87093; /* rosa antico */
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.65rem;
+  box-shadow: 0 1px 3px rgba(216, 112, 147, 0.15);
+  text-align: center;
+  transition: background-color 0.3s ease;
+}
+
+.welcome-banner:hover {
+  font-size: 0.85rem;
+  /* padding: 0;
+  margin: 0; */
+  /* transform: scale(1.3); */
+}
+
+/* --- BADGE NOTIFICA --- */
+.notification-wrapper {
+  position: relative;
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+}
+
+.notification-icon {
+  font-size: 2rem;
+  color: #FFFACD;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.notification-number {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  color: red;
+  font-weight: bold;
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+
+/* .badge.bg-danger {
+  background-color: #FF4040 !important;
+  font-weight: bold;
+} */
+
+/* --- FORM DI RICERCA --- */
+form.d-flex input {
+  border-radius: 10px;
+  border: 1px solid #FFD700;
+  padding: 6px 10px;
+}
+
+form.d-flex button {
+  background-color: #C71585;
+  border: none;
+  color: #FFFFFF;
+  border-radius: 10px;
+  padding: 6px 12px;
+  transition: all 0.2s ease-in-out;
+}
+
+form.d-flex button:hover {
+  background-color: #ffae00;
+  color: #3B3B3B;
+}
+
+/* --- HEADER PAGINA ARTICOLO --- */
+.container-fluid.bg-secondary-subtle {
+  background-color: #FFFACD !important;
+  border-bottom: 2px solid #FFD70050;
+  padding: 30px 10px;
+  text-align: center;
+}
+
+.container-fluid span.h1 {
+  font-size: 38px;
+  color: #C71585;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.container-fluid h2 {
+  font-size: 28px;
+  color: #8C7853;
+}
+
+/* --- CAROUSEL IMMAGINI --- */
+.carousel-item img {
+  border-radius: 10px;
+  box-shadow: 0 6px 14px rgba(199, 21, 133, 0.3);
+  transition: transform 0.4s ease;
+}
+
+.carousel-item img:hover {
+  transform: scale(1.02);
+}
+
+/* --- SOTTOTITOLO + CATEGORIA --- */
+.text-center h2 {
+  font-size: 26px;
+  color: #FFD700;
+  font-family: 'Playfair Display', serif;
+}
+
+.text-center p.fs-5 {
+  font-size: 18px;
+  color: #3B3B3B;
+}
+
+.text-center a.text-muted {
+  color: #C71585;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.text-center a.text-muted:hover {
+  color: #FFD700;
+  text-decoration: underline;
+}
+
+/* --- INFO AUTORE E DATA --- */
+.text-muted.my-3 {
+  font-size: 15px;
+  color: #777;
+  background-color: #FFFACD;
+  padding: 10px 15px;
+  border-radius: 10px;
+  font-style: italic;
+  border-left: 4px solid #FFD700;
+}
+
+/* --- CONTENUTO ARTICOLO --- */
+.article-body {
+  font-size: 18px;
+  line-height: 1.8;
+  padding: 20px;
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05),
+              0 4px 10px rgba(0, 0, 0, 0.08);
+  font-family: 'Merriweather', serif;
+}
+
+/* --- LINK "TORNA INDIETRO" --- */
+.text-center .text-secondary.pointer {
+  display: inline-block;
+  margin-top: 30px;
+  font-size: 17px;
+  color: #C71585;
+  font-weight: 500;
+  text-decoration: underline;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.text-center .text-secondary.pointer:hover {
+  color: #FFD700;
+  text-decoration: none;
+}
+
+/* --- HR separatore --- */
+hr {
+  border-top: 2px solid #FFD700;
+  margin: 30px 0;
+}
+
+/* --- FOOTER --- */
+footer {
+  background: linear-gradient(90deg, #C71585, #FFD700);
+  color: #FFFFFF;
+  padding: 30px 0;
+  text-align: center;
+}
+
+footer h5 {
+  font-weight: bold;
+  font-size: 20px;
+  margin-bottom: 15px;
+  color: #FFD7E6; /* rosa pastello chiaro, già usato nel tuo tema */
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+footer h5:hover {
+  transform: scale(1.07);
+}
+
+footer .btn-primary {
+  background-color: #C71585;
+  border: none;
+  padding: 8px 16px;
+}
+
+footer .btn-primary:hover {
+  background-color: #ffae00;
+  color: #3B3B3B;
+}
+
+footer .btn-primary:active {
+  background-color: #ffae00 !important;
+  color: #3B3B3B;
+}
+
+.footer-soft {
+  background-color: #f9adcf; /* stesso sfondo della card-header */
+  color: #800040; /* rosa scuro/bordeaux per contrasto elegante */
+  text-align: center;
+  padding: 0.5rem 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* --- PAGINA HOME --- */
+.home-hero {
+  background: linear-gradient(135deg, #FFFACD, #E27BB2);
+  padding: 80px 0;
+}
+
+.home-hero h1 {
+  font-size: 36px;
+  color: #C71585;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.home-hero .display-4 {
+  color: #FFD700;
+  font-size: 48px;
+  font-weight: bold;
+}
+
+.articles-section {
+  background-image: url('/images/mensole.jpg');
+  background-size: cover;
+  background-position: center;
+  padding: 50px 0;
+}
+
+/* --- CARD ARTICOLI --- */
+.card {
+  background-color: #FFFFFF;
+  border: 4px solid #FFD700;
+  border-radius: 13px;
+  box-shadow: 0 2px 12px rgba(199, 21, 133, 0.3);
+  transition: transform 0.2s ease;
+  padding: 0;
+}
+
+.card:hover {
+  transform: scale(1.03);
+}
+
+.card-img-top {
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  height: 180px;
+  object-fit: cover;
+}
+
+.card-header {
+  background-color: #FFE4F0; /* rosa chiaro, in linea con alert-danger */
+  color: #C71585; /* stesso colore del testo degli alert */
+  border-bottom: 2px solid #C71585; /* bordo elegante */
+  padding: 15px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+  border-radius: 8px 8px 0 0; /* angoli arrotondati solo sopra */
+}
+
+.card-body {
+  padding: 15px;
+  text-align: center;
+}
+
+.card-title {
+  font-size: 20px;
+  color: #C71585;
+  font-weight: bold;
+}
+
+.card-text {
+  font-size: 15px;
+  color: #777;
+}
+
+/* --- BOTTONI --- */
+.btn-primary {
+  background-color: #C71585;
+  border: none;
+  font-weight: 500;
+}
+
+.btn-primary:hover {
+  background-color: #FFD700;
+  color: #3B3B3B;
+}
+
+.btn-primary:active {
+  background-color: #FFD700 !important;
+  color: #3B3B3B;
+}
+
+.btn-outline-success:active {
+  background-color: #FFD700 !important;
+  color: #3B3B3B;
+}
+
+/* --- ALERT MESSAGGI --- */
+.alert-danger,
+.alert-success {
+  width: 50%; /* Riduce la larghezza */
+  margin: 20px auto; /* Centra orizzontalmente */
+  padding: 10px 20px; /* Riduce lo spazio interno */
+  font-size: 0.9rem; /* Testo leggermente più piccolo */
+  text-align: center; /* Centra il testo */
+  border-radius: 8px; /* Angoli arrotondati per un look più moderno */
+}
+
+/* Rimuove il margin-bottom dai paragrafi dentro gli alert */
+.alert-danger p,
+.alert-success p {
+  margin-bottom: 0;
+}
+
+.alert-danger {
+  background-color: #FFD7E6;
+  color: #C71585;
+  border: 2px solid #C71585;
+}
+
+.alert-success {
+  background-color: #FFFACD;
+  color: #C71585;
+  border: 2px solid #FFD700;
+}
+
+/* --- INPUT DI RICERCA PERSONALIZZATO --- */
+form.d-flex input, form input.form-control {
+  border: 1px solid #FFD700;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 16px;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  outline: none;
+  background-color: #FFF4E8 !important;
+  color: #3B3B3B;
+}
+
+form.d-flex input:focus, form input.form-control:focus{
+  border-color: #C71585;
+  background-color: #FFF4E8 !important;
+  box-shadow: 0 0 8px rgba(199, 21, 133, 0.5);
+}
+
+form.d-flex input:hover, form input.form-control:hover{
+  box-shadow: 0 0 6px rgba(199, 21, 133, 0.3);
+}
+
+/* --- BOTTONE DI RICERCA PERSONALIZZATO --- */
+/* form.d-flex button.btn {
+  background-color: #C71585;
+  border: none;
+  color: #FFFFFF;
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-weight: 500;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+form.d-flex button.btn:hover {
+  background-color: #FFD700;
+  color: #3B3B3B;
+} */
+
+h1, h2, h3, h4, h5, h6 {
+  color: #C71585; /* rosa intenso */
+  font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.75rem; }
+h4 { font-size: 1.5rem; }
+h5 { font-size: 1.25rem; }
+h6 { font-size: 1rem; }
+
+a {
+  color: #C71585;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease, text-decoration 0.3s ease;
+}
+
+a:hover {
+  color: #FFD700; /* oro */
+}
+
+a:focus {
+  outline: none;
+  /* box-shadow: 0 0 4px rgba(199, 21, 133, 0.5); */
+  /* border-radius: 12px; */
+  /* color: #C71585; */
+}
+
+a.text-secondary:hover {
+  cursor: pointer;
+  transform: scale(1.2);
+}
+
+a.link-button {
+  background-color: #FFF4E8;
+  border: 1px solid #FFD700;
+  padding: 8px 14px;
+  border-radius: 8px;
+  color: #C71585;
+  font-weight: bold;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+a.link-button:hover {
+  background-color: #FFD700;
+  color: white;
+}
+
+p {
+  margin-bottom: 8px;
+}

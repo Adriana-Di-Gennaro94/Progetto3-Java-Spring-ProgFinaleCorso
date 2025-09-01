@@ -1,0 +1,176 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:fragment="head">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+      integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+      <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+      <link rel="stylesheet" type="text/css" th:href="@{/css/custom_style.css}">
+      <title th:text="${title}">Title</title>
+</head>
+
+<body>
+      <!-- Navbar -->
+      
+      <nav th:fragment="navbar(${careerRequest})" class="navbar navbar-expand-lg bg-body-tertiary sticky-top">
+            <div class="container-fluid">
+                  <a class="navbar-brand" th:href="@{/}">Aulab Chronicle</a>
+                  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                  aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                  <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li sec:authorize="isAuthenticated && hasRole('ROLE_WRITER')" class="nav-item">
+                              <a class="nav-link text-center" href="/articles/create">Crea Articolo</a>
+                        </li>
+                        <li class="nav-item">
+                              <a class="nav-link text-center" href="/articles">Tutti Gli Articoli</a>
+                        </li>
+                        <li class="nav-item" sec:authorize="hasRole('ROLE_ADMIN')" th:if="${careerRequest != null}">
+                              <div class="d-flex align-items-center">
+                                    <a class="nav-link d-flex align-items-center" href="/admin/dashboard">
+                                          <span class="text-center">Dashboard Admin</span>
+                                          
+                                          <div class="notification-wrapper ms-2 d-flex align-items-center" th:if="${careerRequests > 0}" style="margin-top: 0%;">
+                                                <i class="fas fa-bell notification-icon"></i>
+                                                <span class="notification-number me-2" th:text="${careerRequests}"></span>
+                                          </div>
+                                    </a>
+                              </div>
+                              
+                              <!-- <div class="mt-1" th:if="${careerRequests > 0}">
+                                    <i class="fas fa-bell fa-lg pt-2"></i>
+                                    <span class="badge rounded-pill bg-danger text-white px-1"
+                                    th:text="${careerRequests}"></span>
+                              </div> -->
+                              
+                              <!-- <div class="notification-wrapper mt-1" th:if="${careerRequests > 0}">
+                                    <i class="fas fa-bell notification-icon"></i>
+                                    <span class="notification-number" th:text="${careerRequests}"></span>
+                              </div> -->
+                              <!-- <div class="notification-wrapper ms-2" th:if="${careerRequests > 0}">
+                                    <i class="fas fa-bell notification-icon"></i>
+                                    <span class="notification-number" th:text="${careerRequests}"></span>
+                              </div> -->
+                        </li>
+                        
+                        <!--  <li class="nav-item" sec:authorize="hasRole('ROLE_REVISOR')" th:if="${careerRequest != null and careerRequest.isChecked == true}"></li>
+                        <div class="d-flex">
+                              <a class="nav-link" href="/revisor/dashboard">Dashboard Revisor</a>
+                              <div class="mt-1" th:if="${articlesToBeRevised > 0}">
+                                    <i class="fas fa-bell fa-1 pt-2"></i>
+                                    <span class="badge rounded-pill bg-danger text-white px-1" th:text="${articlesToBeRevised}"></span>
+                              </div>
+                        </div>
+                  </li> -->
+                  <li class="nav-item" sec:authorize="hasRole('ROLE_REVISOR')" th:if="${careerRequest != null}">
+                        <div class="d-flex align-items-center">
+                              <a class="nav-link d-flex align-items-center" href="/revisor/dashboard">
+                                    <span class="text-center">Dashboard Revisor</span>
+                                    <div class="notification-wrapper ms-2 d-flex align-items-center" th:if="${articlesToBeRevised > 0}">
+                                          <i class="fas fa-bell notification-icon"></i>
+                                          <span class="notification-number me-2" th:text="${articlesToBeRevised}"></span>
+                                    </div>
+                              </a>
+                        </div>
+                  </li>
+                  
+                  
+                  <!-- <li class="nav-item" sec:authorize="hasRole('ROLE_WRITER')">
+                        <a class="nav-link" href="/writer/dashboard">Dashboard writer</a>
+                  </li> -->
+                  
+                  <li class="nav-item" sec:authorize="hasRole('ROLE_WRITER')" th:if="${careerRequest != null}">
+                        <div class="d-flex align-items-center">
+                              <a class="nav-link d-flex align-items-center" href="/writer/dashboard">
+                                    <span class="text-center">Dashboard Writer</span>
+                                    <div class="notification-wrapper ms-2 d-flex align-items-center" th:if="${articlesToBePublished > 0}">
+                                          <i class="fas fa-bell notification-icon"></i>
+                                          <span class="notification-number me-2" th:text="${articlesToBePublished}"></span>
+                                    </div>
+                              </a>
+                        </div>
+                  </li>
+                  
+                  <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-center" href="#" id="navbarDropdown" role="button"
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                        Accesso
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                              <li sec:authorize="isAnonymous">
+                                    <a class="dropdown-item"
+                                    th:href="@{/register}" aria-current="page">Register</a>
+                              </li>
+                              <li sec:authorize="isAnonymous"><a class="dropdown-item" th:href="@{/login}"
+                                          aria-current="page">Login</a>
+                              </li>
+                              <li sec:authorize="isAuthenticated"><a class="dropdown-item"
+                                          th:href="@{/logout}" aria-current="page">Logout</a>
+                              </li>
+                        </ul>
+                  </li>
+                  </ul>
+                  <!-- <div sec:authorize="isAuthenticated"
+                  th:text="'Benvenuto: ' + ${#authentication.principal.fullname} + ' - ' + ${#authentication.principal.authorities[0].authority.replace('ROLE_', '')}">
+                  Benvenuto
+            </div> -->
+            <div sec:authorize="isAuthenticated" class="welcome-banner"
+            th:text="'Benvenuto: ' + ${#authentication.principal.fullname} + ' - ' + ${#authentication.principal.authorities[#authentication.principal.authorities.size() - 1].authority.replace('ROLE_', '')}" >
+            Benvenuto
+      </div>
+</div>
+<!-- <div>
+      <strong>Ruoli attivi:</strong>
+      <span th:text="${#authentication.principal.authorities}"></span>
+</div> -->
+
+</div>
+</div>
+</div>
+<form class="d-flex" th:action="@{/articles/search}" method="get">
+      <input class="form-control me-2" type="search" placeholder="Search" name="keyword"
+      aria-label="Search">
+      <button class="btn btn-outline-success" type="submit">Search</button>
+</form>
+</nav>
+
+<!-- Fine Navbar -->
+<!-- Footer -->
+<footer th:fragment="footer" class="bg-dark text-white pt-4 mt-auto">
+      <div class="container">
+            <div class="row justify-content-between">
+                  <!-- Company Info -->
+                  <div class="col-md-4 mb-3">
+                        <a href="/">
+                              <h5>Aulab IT</h5>
+                        </a>
+                  </div>
+                  <!-- Contact Info -->
+                  <div class="col-md-4 mb-3 text-end">
+                        <h4>Lavora con noi</h4>
+                        <a th:href="@{/operations/career/request}" class="btn btn-primary">Richiedi</a>
+                  </div>
+            </div>
+      </div>
+      
+      <div class="footer-soft text-center py-2">
+            <p class="mb-0">© 2024 Aulab Jost. All rights reserved.</p>
+      </div>
+</footer>
+<!-- Fine Footer -->
+
+<!-- Fragment Bootstrap -->
+<script th:fragment="bootstrapScript"
+src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+crossorigin="anonymous"></script>
+<!-- Fine Fragment Bootstrap -->
+
+</body>
+
+</html>

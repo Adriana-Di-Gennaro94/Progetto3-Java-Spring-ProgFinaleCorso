@@ -1,0 +1,2 @@
+ALTER TABLE articles
+ADD COLUMN is_published BOOLEAN DEFAULT NULL;
